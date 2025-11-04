@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Category - Freelancer Portfolio Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="categories-container">
+        <div class="categories-content">
+            <div class="categories-header">
+                <h1>Choose Your Professional Category</h1>
+                <p>Select the category that best represents your expertise to get a customized portfolio template.</p>
+            </div>
+
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+
+            <button id="generateBtn" class="generate-btn" onclick="generatePortfolio()">
+                <span>Generate Portfolio</span>
+                <i class="fas fa-magic"></i>
+            </button>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="form.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Form
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="categories.js"></script>
+</body>
+</html>
+

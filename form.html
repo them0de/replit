@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Information - Freelancer Portfolio Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-content">
+            <div class="form-header">
+                <h1>Build Your Portfolio</h1>
+                <p>Fill in your information to create a professional portfolio that showcases your skills and experience.</p>
+            </div>
+
+            <form id="portfolioForm" class="portfolio-form">
+                <!-- Section 1: Personal Information -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        Personal Information
+                    </h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title *</label>
+                            <input type="text" id="jobTitle" name="jobTitle" placeholder="e.g., Full Stack Developer" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">Country/City *</label>
+                            <input type="text" id="country" name="country" placeholder="e.g., New York, USA" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="logo">Professional Logo</label>
+                            <div class="file-upload">
+                                <input type="file" id="logo" name="logo" accept="image/*">
+                                <label for="logo" class="file-upload-label">
+                                    <i class="fas fa-upload"></i>
+                                    <span>Upload Logo (Optional)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="profileImage">Profile Image *</label>
+                            <div class="file-upload">
+                                <input type="file" id="profileImage" name="profileImage" accept="image/*" required>
+                                <label for="profileImage" class="file-upload-label">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Upload Profile Picture</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="aboutMe">About Me *</label>
+                            <textarea id="aboutMe" name="aboutMe" placeholder="Write a brief description about yourself, your expertise, and what makes you unique..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Skills -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-cogs"></i>
+                        Skills
+                    </h2>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label>Your Skills *</label>
+                            <div class="add-skill-input">
+                                <input type="text" id="skillInput" placeholder="Enter a skill (e.g., JavaScript, Photoshop, Project Management)">
+                                <button type="button" class="add-skill-btn" onclick="addSkill()">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div id="skillsContainer" class="skills-container">
+                                <!-- Skills will be added here dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Education -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Education
+                    </h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="university">University/College</label>
+                            <input type="text" id="university" name="university" placeholder="e.g., Harvard University">
+                        </div>
+                        <div class="form-group">
+                            <label for="major">Major/Degree</label>
+                            <input type="text" id="major" name="major" placeholder="e.g., Computer Science">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studyYears">Years of Study</label>
+                            <input type="text" id="studyYears" name="studyYears" placeholder="e.g., 2018-2022">
+                        </div>
+                        <div class="form-group">
+                            <label for="onlineCourses">Online Courses</label>
+                            <textarea id="onlineCourses" name="onlineCourses" placeholder="List your online courses from Coursera, Udemy, FreeCodeCamp, etc."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Projects -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-project-diagram"></i>
+                        Projects
+                    </h2>
+                    <div id="projectsContainer">
+                        <!-- Projects will be added here dynamically -->
+                    </div>
+                    <button type="button" class="add-section-btn" onclick="addProject()">
+                        <i class="fas fa-plus"></i> Add Project
+                    </button>
+                </div>
+
+                <!-- Section 5: Experience -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-briefcase"></i>
+                        Work Experience
+                    </h2>
+                    <div id="experienceContainer">
+                        <!-- Experience entries will be added here dynamically -->
+                    </div>
+                    <button type="button" class="add-section-btn" onclick="addExperience()">
+                        <i class="fas fa-plus"></i> Add Experience
+                    </button>
+                </div>
+
+                <!-- Section 6: Achievements/Certificates -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-trophy"></i>
+                        Achievements & Certificates
+                    </h2>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="certificates">Obtained Certificates</label>
+                            <textarea id="certificates" name="certificates" placeholder="List your certificates, certifications, and professional credentials..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="contests">Contests & Prizes</label>
+                            <textarea id="contests" name="contests" placeholder="List any contests you've won, competitions you've participated in, or awards you've received..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: Contact Information -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-envelope"></i>
+                        Contact Information
+                    </h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address *</label>
+                            <input type="email" id="contactEmail" name="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="form-group">
+                            <label for="github">GitHub Profile</label>
+                            <input type="url" id="github" name="github" placeholder="https://github.com/yourusername">
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="cv">CV/Resume Upload</label>
+                            <div class="file-upload">
+                                <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx">
+                                <label for="cv" class="file-upload-label">
+                                    <i class="fas fa-file-upload"></i>
+                                    <span>Upload CV/Resume (PDF, DOC, DOCX)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Continue <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="form.js"></script>
+</body>
+</html>
+
